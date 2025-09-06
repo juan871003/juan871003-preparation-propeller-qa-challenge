@@ -16,6 +16,7 @@
   },
   "scripts": {
     "test": "jest",
-    "test:e2e": "playwright test src/main.spec.ts"
+    "test:e2e": "playwright test src/main.spec.ts",
+    "test:e2e:ui": "playwright test src/main.spec.ts --ui"
   }
 }

@@ -13,7 +13,7 @@ test.describe("Initial setup", () => {
     expect(title).toBe("Can I use Propeller?");
   });
 
-  test.skip("Search for a location and display results", async ({
+  test.only("Search for a location and display results", async ({
     browser,
   }) => {
     const page = await browser.newPage();
@@ -24,8 +24,10 @@ test.describe("Initial setup", () => {
     await searchInput.fill("Sydney");
 
     const dropDownResults = page.getByRole("listbox");
+    await expect(dropDownResults).toBeVisible();
 
-    expect(dropDownResults).toHaveText([
+    const listItems = dropDownResults.locator("li");
+    await expect(listItems).toHaveText([
       "Sydney, New South Wales, Australia",
       "Sydney, Nova Scotia, Canada",
       "Sydney Olympic Park, New South Wales, Australia",
